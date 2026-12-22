@@ -1,8 +1,13 @@
 const express = require("express")
 const connection = require("./src/config/db")
+const {PostApi, getData} = require("./src/controllers/userapi")
 const app = express()
+app.use(express.json())
 require("dotenv").config()
 connection()
+
+app.post("/post",PostApi)
+app.get("/get",getData)
 
 
 app.listen(3000,()=>{
