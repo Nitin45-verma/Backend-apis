@@ -54,7 +54,7 @@ const update = async (req,res)=>{
    try {
     const { id } = req.params;
     const updates = req.body;
-    
+
     const updatedUser = await User.findByIdAndUpdate(
       id,
       { $set: updates },
@@ -74,4 +74,4 @@ const update = async (req,res)=>{
   }
 }
 
-module.exports ={ PostApi, getData};
+module.exports ={ PostApi, getData , update};
