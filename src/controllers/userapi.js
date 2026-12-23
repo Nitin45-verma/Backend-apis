@@ -50,4 +50,28 @@ const getData = async(req,res)=>{
     }
 }
 
+const update = async (req,res)=>{
+   try {
+    const { id } = req.params;
+    const updates = req.body;
+    
+    const updatedUser = await User.findByIdAndUpdate(
+      id,
+      { $set: updates },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    res.status(200).json({
+      message: 'Updated successfully',
+      data: updatedUser,
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+}
+
 module.exports ={ PostApi, getData};
