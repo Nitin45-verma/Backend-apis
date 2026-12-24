@@ -34,4 +34,14 @@ const login = async (req,res)=>{
     const token = jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:"1h"});
     res.json({message:"login successful", token});
 }
-module.exports = { Register, login };
+
+const profile = async (req,res)=>{
+    const userId = req.user.id;
+    const user = await NewUser.findById(userId);
+    if(!user){
+        return res.status(404).json({message:"user not found"});
+    }
+    res.json({email:user.email,name:user.name});
+}
+
+module.exports = { Register, login , profile };
