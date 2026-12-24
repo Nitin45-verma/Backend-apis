@@ -1,0 +1,10 @@
+{
+    "github.copilot.advanced": {
+        "autoImport": true,
+        "codeSuggestions": {
+            "enabled": true,
+            "inlineSuggestions": true
+        }
+
+    }
+}

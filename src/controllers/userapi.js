@@ -55,11 +55,7 @@ const update = async (req,res)=>{
     const { id } = req.params;
     const updates = req.body;
 
-    const updatedUser = await User.findByIdAndUpdate(
-      id,
-      { $set: updates },
-      { new: true, runValidators: true }
-    );
+    const updatedUser = await user.findByIdAndUpdate(id, { $set: updates }, { new: true, runValidators: true });
 
     if (!updatedUser) {
       return res.status(404).json({ message: 'User not found' });

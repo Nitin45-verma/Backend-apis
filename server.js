@@ -10,6 +10,11 @@ app.post("/post",PostApi)
 app.get("/get",getData)
 app.patch("/:id",update)
 
+app.delete("/:id", (req, res) => {
+    const { id } = req.params;
+    // Logic to delete the resource with the given id
+    res.json({messsage :`Resource with id ${id} deleted`});
+});
 
 app.listen(3000,()=>{
     console.log("server started successfull")
