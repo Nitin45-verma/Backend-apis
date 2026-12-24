@@ -10,6 +10,11 @@ const userSchema =  mongoose.Schema({ email: {
     password: {
       type: String,
       required: true,
+    },
+    name: {
+      type: String,
+      required: true,
+      trim: true,
     }
 })
 
