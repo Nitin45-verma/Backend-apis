@@ -1,73 +1,51 @@
 const user = require("../module/userSchema");
 
-// const PostApi = async (req, res) => {
-//   try {
-//     const { email, password } = req.body;
-//     const users = user.findOne({ email });
-//     if (users) {
-//       res.json({ message: "email is allready avalable" });
-//       return;
-//     }
-//     user.create({
-//       email,
-//       password
-//     });
-//     res.json({ message: "data created success" });
-//   } catch (error) {
-//     console.log("error in post api", error);
-//     res.json({ message: "internal server error" });
-//   }
-// };
 const PostApi = async (req, res) => {
-  try {
-    const { email, password } = req.body;
-    const users = await user.findOne({ email });
-    if (users) {
-      res.json({ message: "email is allready avalable" });
-      return;
-    }
-    await user.create({
-      email,
-      password,
-    });
-    res.json({ message: "data created success" });
-  } catch (error) {
-    console.log("error in post api", error);
-    res.json({ message: "internal server error" });
-  }
-};
-
-const getData = async(req,res)=>{
-    try {
-        const {email} = req.body
-        const data  =await user.findOne({email})
-
-        res.json({data:data})
-        
-    } catch (error) {
-        res.json({message:"server error"})
-        console.log("getData api error",error)
-    }
+ try {
+   const {email,password} = req.body;
+   const findUser = await user.findOne({email});
+   if(findUser){
+     res.json({message:"user already exists"});
+     return;
+   }
+   const newUser = await user.create({email,password});
+   res.json({message:"user created successfully",data:newUser});
+ } catch (error) {
+   console.log("error in PostApi", error);
+    res.status(500).json({message:"internal server error"});
+ }
 }
 
-const update = async (req,res)=>{
+const getApi = async (req, res) => {
+ try {
+   const userData = await user.find();
+   res.json({message:"user found",data:userData});
+ } catch (error) {
+   console.log("error in getApi", error);
+   res.status(500).json({message:"internal server error"});
+ }
+}
+
+const update = async (req, res) => {
+   const { id } = req.params;
+   const {password} = req.body;
    try {
-    const { id } = req.params;
-    const updates = req.body;
-
-    const updatedUser = await user.findByIdAndUpdate(id, { $set: updates }, { new: true, runValidators: true });
-
-    if (!updatedUser) {
-      return res.status(404).json({ message: 'User not found' });
-    }
-
-    res.status(200).json({
-      message: 'Updated successfully',
-      data: updatedUser,
-    });
-  } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message });
-  }
+    const updateData  =  await user.findByIdAndUpdate(id,{password},{new:true});
+    res.json({message:"user updated successfully",data:updateData});
+   } catch (error) {
+      console.log("error in update", error);
+      res.status(500).json({message:"internal server error"});
+   }
 }
 
-module.exports ={ PostApi, getData , update};
+const Delete = async (req,res)=>{
+  const {id} = req.params;
+  try {
+    const DeleteData  = await user.findByIdAndDelete(id);
+    res.json({message:"user deleted successfully",data:DeleteData});
+  } catch (error) {
+    console.log("error in Delete", error);
+    res.status(500).json({message:"internal server error"});
+  }
+}
+module.exports = {PostApi,getApi,update,Delete};
