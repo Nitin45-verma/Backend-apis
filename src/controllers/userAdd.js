@@ -1,5 +1,6 @@
 const NewUser = require("../module/newUser");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
 const Register = async (req, res) => {
   try {
@@ -30,6 +31,7 @@ const login = async (req,res)=>{
         res.status(401).json({message:"invalid credentials"});
         return;
     }
-    res.json({message:"login successful"});
+    const token = jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:"1h"});
+    res.json({message:"login successful", token});
 }
 module.exports = { Register, login };
